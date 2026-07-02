@@ -1,0 +1,15 @@
+# Data - too big for git, and shouldn't live in the repo
+data/raw/*
+data/processed/*
+
+# Python junk
+__pycache__/
+*.pyc
+
+# Trained model artifacts
+models/*
+
+# Keep the empty folders visible via placeholders
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!models/.gitkeep
