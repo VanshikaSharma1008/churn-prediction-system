@@ -2,6 +2,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import classification_report
 from sklearn.preprocessing import StandardScaler
+from sklearn.ensemble import RandomForestClassifier
 
 from data import load_data
 from features import build_features
@@ -27,15 +28,20 @@ def train_model():
     X_train = scaler.fit_transform(X_train)
     X_test = scaler.transform(X_test)
 
-    # 4. Train a baseline model
-    model = LogisticRegression(max_iter=1000)
-    model.fit(X_train, y_train)
+    # Baseline: logistic regression (linear boundary)
+    print("=== Logistic Regression (baseline) ===")
+    lr = LogisticRegression(max_iter=1000, class_weight="balanced")
+    lr.fit(X_train, y_train)
+    print(classification_report(y_test, lr.predict(X_test)))
 
-    # 5. Evaluate honestly on the unseen test set
-    y_pred = model.predict(X_test)
-    print(classification_report(y_test, y_pred))
+    # Random Forest (non-linear boundary)
+    print("=== Random Forest ===")
+    rf = RandomForestClassifier(n_estimators=100, random_state=42, class_weight="balanced")
+    rf.fit(X_train, y_train)
+    print(classification_report(y_test, rf.predict(X_test)))
 
-    return model
+    return rf
+
 
 
 if __name__ == "__main__":
