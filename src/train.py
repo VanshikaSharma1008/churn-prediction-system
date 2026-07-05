@@ -3,6 +3,7 @@ from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import classification_report
 from sklearn.preprocessing import StandardScaler
 from sklearn.ensemble import RandomForestClassifier
+import joblib
 
 from data import load_data
 from features import build_features
@@ -40,7 +41,12 @@ def train_model():
     rf.fit(X_train, y_train)
     print(classification_report(y_test, rf.predict(X_test)))
 
-    return rf
+    # Save the model + scaler so we can serve them later
+    joblib.dump(lr, "models/churn_model.pkl")
+    joblib.dump(scaler, "models/scaler.pkl")
+    print("Saved model and scaler to models/")
+
+    return lr
 
 
 
